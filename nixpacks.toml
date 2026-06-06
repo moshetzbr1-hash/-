@@ -1,0 +1,11 @@
+[phases.setup]
+nixPkgs = ["ffmpeg", "yt-dlp"]
+
+[phases.build]
+cmds = [
+  "cd client && npm install && npm run build",
+  "cd server && npm install"
+]
+
+[start]
+cmd = "cd server && NODE_ENV=production node index.js"
